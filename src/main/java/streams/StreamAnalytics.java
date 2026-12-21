@@ -1,6 +1,5 @@
 package streams;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -62,8 +61,10 @@ public class StreamAnalytics {
      * @return list of cubes
      */
     public List<Integer> getCubesInRange(int startInclusive, int endInclusive) {
-        // TODO (Issue #2): Use IntStream.rangeClosed(startInclusive, endInclusive).map(n -> n * n * n).boxed()...
-        return Collections.emptyList();
+        return IntStream.rangeClosed(startInclusive, endInclusive)
+                .map(n -> n * n * n)
+                .boxed()
+                .collect(Collectors.toList());
     }
 
     /**
@@ -74,7 +75,10 @@ public class StreamAnalytics {
      * @return list of unique random numbers in [1, 5]
      */
     public List<Integer> generateUniqueRandoms(int count) {
-        // TODO (Issue #2): Use Stream.generate(Math::random).map(n -> (int)(n * 5 + 1)).limit(count).distinct()...
-        return Collections.emptyList();
+        return Stream.generate(Math::random)
+                .map(n -> (int) (n * 5 + 1))
+                .limit(count)
+                .distinct()
+                .collect(Collectors.toList());
     }
 }
