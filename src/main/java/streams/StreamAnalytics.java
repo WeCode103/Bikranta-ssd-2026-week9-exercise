@@ -34,8 +34,10 @@ public class StreamAnalytics {
      * @return sorted uppercase names
      */
     public List<String> getUpperCaseSortedNames(List<Student> students) {
-        // TODO (Issue #1): Use .stream().map(s -> s.getName().toUpperCase()).sorted().collect(Collectors.toList())
-        return Collections.emptyList();
+        return students.stream()
+                .map(s -> s.getName().toUpperCase())
+                .sorted()
+                .collect(Collectors.toList());
     }
 
     /**
@@ -45,8 +47,10 @@ public class StreamAnalytics {
      * @return average grade
      */
     public double getAverageGrade(List<Student> students) {
-        // TODO (Issue #1): Use .stream().mapToDouble(Student::getGrade).average().orElse(0.0)
-        return 0.0;
+        return students.stream()
+                .mapToDouble(Student::getGrade)
+                .average()
+                .orElse(0.0);
     }
 
     /**
