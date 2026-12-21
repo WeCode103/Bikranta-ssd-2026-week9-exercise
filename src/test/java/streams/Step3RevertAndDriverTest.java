@@ -24,6 +24,7 @@ public class Step3RevertAndDriverTest {
     void testHighScoringStudents() {
         List<Student> students = List.of(
                 new Student(1, "A. Ball", 20),
+                new Student(5, "C. Threshold", 70),
                 new Student(2, "B. Smithy", 90),
                 new Student(3, "R. Jules", 71),
                 new Student(4, "T. Verne", 97)
