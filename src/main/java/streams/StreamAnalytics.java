@@ -23,8 +23,9 @@ public class StreamAnalytics {
      * @return filtered list of high-scoring students
      */
     public List<Student> getHighScoringStudents(List<Student> students) {
-        // TODO (Issue #1): Use students.stream().filter(s -> s.getGrade() > StreamConfig.GRADE_THRESHOLD)...
-        return Collections.emptyList();
+        return students.stream()
+                .filter(s -> s.getGrade() > StreamConfig.GRADE_THRESHOLD)
+                .collect(Collectors.toList());
     }
 
     /**
